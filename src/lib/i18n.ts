@@ -42,7 +42,7 @@ function getLocaleResolver(): LocaleResolver | undefined {
 export function resolveLocale(value?: string | null): Locale | undefined {
   if (!value) return undefined;
   const normalized = value.toLowerCase().replace(/_/g, "-").split("-")[0];
-  return normalized in strings ? (normalized as Locale) : undefined;
+  return Object.hasOwn(strings, normalized) ? (normalized as Locale) : undefined;
 }
 
 function localeFromDocument(): Locale | undefined {

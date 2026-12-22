@@ -8,6 +8,7 @@ test("resolves only supported locales", () => {
   assert.equal(resolveLocale("fi-FI"), "fi");
   assert.equal(resolveLocale("NL_nl"), "nl");
   assert.equal(resolveLocale("de"), undefined);
+  assert.equal(resolveLocale("constructor"), undefined);
   assert.equal(resolveLocale(""), undefined);
   assert.equal(resolveLocale(null), undefined);
 });
